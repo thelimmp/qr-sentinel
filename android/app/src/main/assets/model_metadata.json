@@ -1,0 +1,62 @@
+{
+  "project": "QR-Sentinel",
+  "created": "2026-12-13T19:13:31",
+  "tensorflow_version": "2.21.0",
+  "model_file": "bilstm_phishing.tflite",
+  "tflite_mode": "builtin",
+  "preprocessing": {
+    "input_mode": "norm",
+    "steps_in_order": [
+      "trim",
+      "lowercase",
+      "remove_scheme: ^[a-z][a-z0-9+.\\-]*://",
+      "remove_www: ^www\\d*\\.",
+      "remove_trailing_slashes"
+    ],
+    "level": "character",
+    "char_index_file": "char_index.json",
+    "pad_index": 0,
+    "oov_index": 1,
+    "max_len": 64,
+    "padding": "post",
+    "truncating": "post",
+    "input_dtype": "int32",
+    "input_shape": [
+      1,
+      64
+    ],
+    "test_vectors_file": "test_vectors.json"
+  },
+  "output": {
+    "type": "sigmoid_probability_of_phishing",
+    "threshold": 0.5,
+    "class_0": "legitima",
+    "class_1": "phishing_o_maliciosa"
+  },
+  "dataset_malicious_label_original": 0,
+  "vocab_size": 62,
+  "test_metrics": {
+    "input_mode": "norm",
+    "threshold": 0.5,
+    "todo": {
+      "n": 15112,
+      "n_maliciosas": 9508,
+      "roc_auc": 0.9993354332217176,
+      "ap": 0.9996852787287613,
+      "accuracy": 0.996492853361567,
+      "precision": 0.9979985252291161,
+      "recall": 0.9964240639461506,
+      "f1": 0.9972106731224673
+    },
+    "solo_dominios": {
+      "n": 7701,
+      "n_maliciosas": 2097,
+      "roc_auc": 0.9969937679911857,
+      "ap": 0.9936282398254266,
+      "accuracy": 0.9931177769120894,
+      "precision": 0.9908741594620557,
+      "recall": 0.9837863614687649,
+      "f1": 0.9873175400813592
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# Android & Gradle
+local.properties
+.gradle/
+**/build/
+build/
+.idea/
+.kotlin/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archives & OS
+*.zip
+*.rar
+*.7z
+.DS_Store
+Thumbs.db
+.env
